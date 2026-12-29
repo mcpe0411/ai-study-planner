@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { getExamIcon } from '../utils/examIcon';
 import './DDayCounter.css';
 
 interface ExamTarget {
@@ -215,6 +216,7 @@ export default function DDayCounter() {
 
   const nextUpcomingId = sortedExams.find((item) => item.diffDays > 0)?.exam.id ?? null;
   const editingExam = editingId ? exams.find((item) => item.id === editingId) ?? null : null;
+  const previewIcon = nameInput.trim() ? getExamIcon(nameInput) : null;
 
   function resetForm() {
     setEditingId(null);
@@ -285,9 +287,26 @@ export default function DDayCounter() {
 
         <div className="dday-controls">
           <div className="dday-field">
-            <label className="dday-label" htmlFor="exam-name-input">
-              시험 이름
-            </label>
+            <div className="dday-label-row">
+              <label className="dday-label" htmlFor="exam-name-input">
+                시험 이름
+              </label>
+              {previewIcon && (
+                <span className="dday-icon-preview" title={`${previewIcon.label} 대표 이미지 적용됨`}>
+                  <span
+                    className="dday-icon-preview-wrap"
+                    data-category={previewIcon.category}
+                  >
+                    <img
+                      className="dday-icon-preview-img"
+                      src={previewIcon.src}
+                      alt={`${previewIcon.label} 미리보기`}
+                    />
+                  </span>
+                  <span>{previewIcon.label}</span>
+                </span>
+              )}
+            </div>
             <input
               ref={nameInputRef}
               id="exam-name-input"
@@ -298,7 +317,7 @@ export default function DDayCounter() {
                 setNameInput(e.target.value);
                 if (formError) setFormError(null);
               }}
-              placeholder="예: 정보처리기사 필기"
+              placeholder="예: AWS SAA, CCNA, 정보처리기사"
               maxLength={40}
             />
           </div>
@@ -358,6 +377,7 @@ export default function DDayCounter() {
             const { exam, examStart, diffDays, statusClass, chipLabel, badgeText, badgeEmoji, encouragement } = meta;
             const isHighlighted = exam.id === nextUpcomingId;
             const isBeingEdited = exam.id === editingId;
+            const examIcon = getExamIcon(exam.name);
             const remainingMs = Math.max(0, examStart - now);
             const hours = Math.floor((remainingMs % 86_400_000) / 3_600_000);
             const minutes = Math.floor((remainingMs % 3_600_000) / 60_000);
@@ -391,8 +411,25 @@ export default function DDayCounter() {
 
                 <div className="dday-main">
                   <div className="dday-info">
-                    <h3 className="dday-exam-name">{exam.name}</h3>
-                    <p className="dday-date">{formatKoreanDate(exam.date)}</p>
+                    <div className="dday-exam-heading">
+                      <span
+                        className="dday-exam-icon-wrap"
+                        data-category={examIcon.category}
+                        title={examIcon.label}
+                      >
+                        <img
+                          className="dday-exam-icon"
+                          src={examIcon.src}
+                          alt={`${examIcon.label} 아이콘`}
+                          width={44}
+                          height={44}
+                        />
+                      </span>
+                      <div className="dday-exam-text">
+                        <h3 className="dday-exam-name">{exam.name}</h3>
+                        <p className="dday-date">{formatKoreanDate(exam.date)}</p>
+                      </div>
+                    </div>
                   </div>
                   <p className="dday-badge" aria-label={badgeAriaLabel}>
                     <span className="dday-badge-text">{badgeText}</span>
