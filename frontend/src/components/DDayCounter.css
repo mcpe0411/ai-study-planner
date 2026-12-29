@@ -65,10 +65,53 @@
   min-width: 0;
 }
 
+.dday-label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 20px;
+}
+
 .dday-label {
   font-size: 12px;
   font-weight: 600;
   color: var(--text);
+}
+
+.dday-icon-preview {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 8px 2px 3px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--social-bg);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-h);
+  line-height: 1;
+}
+
+.dday-icon-preview-wrap {
+  width: 16px;
+  height: 16px;
+  border-radius: 5px;
+  overflow: hidden;
+  flex-shrink: 0;
+  display: inline-flex;
+}
+
+.dday-icon-preview-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.dday-icon-preview-wrap[data-category='cloud'] .dday-icon-preview-img,
+.dday-exam-icon-wrap[data-category='cloud'] .dday-exam-icon {
+  transform: scale(1.12);
 }
 
 .dday-input {
@@ -317,10 +360,40 @@
 
 .dday-info {
   min-width: 0;
+  flex: 1;
+}
+
+.dday-exam-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.dday-exam-icon-wrap {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  overflow: hidden;
+  flex-shrink: 0;
+  display: inline-flex;
+  border: 1px solid var(--border);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.12);
+}
+
+.dday-exam-icon {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.dday-exam-text {
+  min-width: 0;
 }
 
 .dday-exam-name {
-  margin: 0 0 5px;
+  margin: 0 0 3px;
   font-size: 21px;
   font-weight: 700;
   color: var(--text-h);
@@ -428,6 +501,12 @@
     flex-direction: column;
     align-items: flex-start;
     gap: 10px;
+  }
+
+  .dday-exam-icon-wrap {
+    width: 40px;
+    height: 40px;
+    border-radius: 11px;
   }
 
   .dday-badge {
