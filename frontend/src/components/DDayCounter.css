@@ -1,0 +1,440 @@
+.dday-wrapper {
+  width: min(100%, 640px);
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  text-align: left;
+}
+
+.dday-form-card {
+  padding: 20px 22px;
+  border-radius: 20px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  box-shadow: var(--shadow);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.dday-form-card.is-editing {
+  border-color: var(--accent);
+  box-shadow:
+    0 0 0 3px var(--accent-bg),
+    var(--shadow);
+}
+
+.dday-form-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.dday-form-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-h);
+}
+
+.dday-editing-pill {
+  max-width: 60%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--accent);
+  background: var(--accent-bg);
+}
+
+.dday-controls {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr auto;
+  gap: 10px;
+  align-items: end;
+}
+
+.dday-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.dday-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.dday-input {
+  width: 100%;
+  box-sizing: border-box;
+  height: 40px;
+  padding: 0 12px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--social-bg);
+  color: var(--text-h);
+  font-family: inherit;
+  font-size: 14px;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.dday-input:hover {
+  border-color: var(--accent);
+}
+
+.dday-input:focus-visible,
+.dday-btn:focus-visible,
+.dday-action-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.dday-form-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.dday-btn {
+  height: 40px;
+  padding: 0 16px;
+  border-radius: 12px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: transform 0.15s ease, opacity 0.15s ease, background 0.15s ease;
+}
+
+.dday-btn:hover {
+  transform: translateY(-1px);
+}
+
+.dday-btn-secondary {
+  background: transparent;
+  border-color: var(--border);
+  color: var(--text);
+}
+
+.dday-btn-primary {
+  background: linear-gradient(90deg, #7c3aed 0%, #a855f7 60%, #ec4899 100%);
+  color: #fff;
+}
+
+.dday-form-error {
+  margin-top: 10px;
+  font-size: 13px;
+  color: #e11d48;
+}
+
+.dday-list-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 4px;
+}
+
+.dday-list-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-h);
+}
+
+.dday-list-count {
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text);
+  background: var(--social-bg);
+  border: 1px solid var(--border);
+}
+
+.dday-empty {
+  padding: 36px 20px;
+  border-radius: 20px;
+  border: 1px dashed var(--border);
+  text-align: center;
+  color: var(--text-h);
+  font-weight: 600;
+}
+
+.dday-empty-sub {
+  margin-top: 6px;
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--text);
+}
+
+.dday-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.dday-card {
+  position: relative;
+  padding: 22px 24px 18px;
+  border-radius: 22px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.dday-card::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 4px;
+  background: var(--dday-gradient);
+}
+
+.dday-card:hover {
+  transform: translateY(-2px);
+}
+
+.dday-card.is-selected {
+  border-color: var(--dday-accent);
+  box-shadow:
+    0 0 0 3px var(--dday-accent-soft),
+    var(--shadow);
+}
+
+.dday-card.status-calm {
+  --dday-accent: #7c3aed;
+  --dday-accent-soft: rgba(124, 58, 237, 0.12);
+  --dday-gradient: linear-gradient(90deg, #7c3aed 0%, #a855f7 55%, #ec4899 100%);
+}
+
+.dday-card.status-soon {
+  --dday-accent: #ea580c;
+  --dday-accent-soft: rgba(234, 88, 12, 0.12);
+  --dday-gradient: linear-gradient(90deg, #f59e0b 0%, #ea580c 100%);
+}
+
+.dday-card.status-today {
+  --dday-accent: #e11d48;
+  --dday-accent-soft: rgba(225, 29, 72, 0.12);
+  --dday-gradient: linear-gradient(90deg, #f43f5e 0%, #e11d48 50%, #fb7185 100%);
+}
+
+.dday-card.status-passed {
+  --dday-accent: #64748b;
+  --dday-accent-soft: rgba(100, 116, 139, 0.14);
+  --dday-gradient: linear-gradient(90deg, #94a3b8 0%, #64748b 100%);
+}
+
+@media (prefers-color-scheme: dark) {
+  .dday-card.status-calm {
+    --dday-accent: #c084fc;
+    --dday-accent-soft: rgba(192, 132, 252, 0.16);
+  }
+
+  .dday-card.status-soon {
+    --dday-accent: #fb923c;
+    --dday-accent-soft: rgba(251, 146, 60, 0.16);
+  }
+
+  .dday-card.status-today {
+    --dday-accent: #fb7185;
+    --dday-accent-soft: rgba(251, 113, 133, 0.16);
+  }
+
+  .dday-card.status-passed {
+    --dday-accent: #94a3b8;
+    --dday-accent-soft: rgba(148, 163, 184, 0.16);
+  }
+}
+
+.dday-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.dday-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--dday-accent);
+  background: var(--dday-accent-soft);
+}
+
+.dday-card-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.dday-action-btn {
+  padding: 5px 10px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: transparent;
+  color: var(--text);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+}
+
+.dday-action-btn:hover {
+  border-color: var(--dday-accent);
+  color: var(--text-h);
+  background: var(--dday-accent-soft);
+}
+
+.dday-action-delete:hover {
+  border-color: #e11d48;
+  color: #e11d48;
+  background: rgba(225, 29, 72, 0.1);
+}
+
+.dday-main {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 14px;
+}
+
+.dday-info {
+  min-width: 0;
+}
+
+.dday-exam-name {
+  margin: 0 0 5px;
+  font-size: 21px;
+  font-weight: 700;
+  color: var(--text-h);
+  line-height: 1.3;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.dday-date {
+  font-size: 14px;
+  color: var(--text);
+}
+
+.dday-badge {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: 0;
+  font-size: 38px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -1.4px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.dday-badge-text {
+  background: var(--dday-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.dday-badge-emoji {
+  font-size: 32px;
+  letter-spacing: 0;
+}
+
+.dday-card.status-today .dday-badge {
+  animation: dday-pulse 2s ease-in-out infinite;
+}
+
+@keyframes dday-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.04);
+  }
+}
+
+.dday-timer {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.dday-timer-box {
+  padding: 10px 8px;
+  border-radius: 13px;
+  background: var(--social-bg);
+  border: 1px solid var(--border);
+  text-align: center;
+}
+
+.dday-timer-value {
+  display: block;
+  font-family: var(--mono);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text-h);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+}
+
+.dday-timer-label {
+  display: block;
+  margin-top: 2px;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text);
+}
+
+.dday-footer {
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text);
+}
+
+@media (max-width: 600px) {
+  .dday-controls {
+    grid-template-columns: 1fr;
+  }
+
+  .dday-form-actions {
+    justify-content: flex-end;
+  }
+
+  .dday-main {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .dday-badge {
+    font-size: 34px;
+  }
+
+  .dday-badge-emoji {
+    font-size: 28px;
+  }
+}
